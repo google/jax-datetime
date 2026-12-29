@@ -232,7 +232,7 @@ class Timedelta(PytreeArray):
 
   def to_timedelta64(self) -> np.timedelta64 | np.ndarray:
     """Convert this value to a np.timedelta64 scalar or array."""
-    seconds = np.int64(self.days) * _SECONDS_PER_DAY + np.int64(self.seconds)
+    seconds = np.int64(self.days) * _SECONDS_PER_DAY + np.int64(self.seconds)  # pyrefly: ignore[no-matching-overload]
     return seconds.astype(dtype='timedelta64[s]')
 
   def to_pytimedelta(self) -> datetime.timedelta:
@@ -395,11 +395,11 @@ class Timedelta(PytreeArray):
 
   @_comparison_op  # pyrefly: ignore[bad-argument-type]
   def __eq__(self, other: Timedelta) -> jnp.ndarray:
-    return (self.days == other.days) & (self.seconds == other.seconds)
+    return (self.days == other.days) & (self.seconds == other.seconds)  # pyrefly: ignore[bad-return]
 
   @_comparison_op  # pyrefly: ignore[bad-argument-type]
   def __ne__(self, other: Timedelta) -> jnp.ndarray:
-    return (self.days != other.days) | (self.seconds != other.seconds)
+    return (self.days != other.days) | (self.seconds != other.seconds)  # pyrefly: ignore[bad-return]
 
   @_comparison_op  # pyrefly: ignore[bad-argument-type]
   def __lt__(self, other: Timedelta) -> jnp.ndarray:
